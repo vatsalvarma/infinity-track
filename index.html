@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revolutionizing Creation</title>
+  <style>
+    /* Reset & Base */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background-color: #050505;
+      color: #fff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Lenis Smooth Scroll */
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+    .lenis.lenis-stopped { overflow: hidden; }
+    .lenis.lenis-smooth iframe { pointer-events: none; }
+
+    /* Layout */
+    .scroll-container { width: 100%; }
+    
+    .pin-section {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+      perspective: 1500px;
+    }
+
+    /* UI Overlay */
+    .top-bar {
+      position: absolute; top: 40px; left: 50px; right: 50px;
+      display: flex; justify-content: space-between; align-items: center; z-index: 20;
+    }
+    .logo {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.3);
+      display: flex; justify-content: center; align-items: center;
+      font-size: 1.2rem;
+    }
+    .pill-nav {
+      background: rgba(255,255,255,0.1); border-radius: 30px; padding: 5px; display: flex;
+    }
+    .pill-nav span {
+      padding: 8px 25px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+      transition: background 0.3s;
+    }
+    .pill-nav span.active { background: #fff; color: #000; }
+    .right-text { font-size: 0.8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+
+    .background-text {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      text-align: center; z-index: 1; pointer-events: none; width: 100%;
+    }
+    .background-text h1 {
+      font-size: 12vw; line-height: 0.9; margin: 0;
+      font-weight: 800; letter-spacing: -4px;
+      background: linear-gradient(to bottom, #fff 0%, #555 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .side-note {
+      position: absolute; top: 25%; left: 25%; font-size: 0.85rem; font-weight: 600; z-index: 5;
+      display: flex; align-items: center; gap: 20px; line-height: 1.4; color: #ccc;
+    }
+    .side-note .arrow {
+      width: 45px; height: 45px; border: 1px solid rgba(255,255,255,0.2); border-radius: 50%;
+      display: flex; justify-content: center; align-items: center; font-size: 1.2rem;
+    }
+
+    .bottom-bar {
+      position: absolute; bottom: 50px; left: 50px; right: 50px;
+      display: flex; justify-content: space-between; align-items: flex-end; z-index: 20;
+      font-size: 0.85rem; line-height: 1.6; color: #aaa;
+    }
+    .bottom-bar strong { color: #fff; font-weight: 600; }
+
+    .play-btn {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 160px; height: 160px; border-radius: 50%;
+      background: rgba(255,255,255,0.15); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(255,255,255,0.3);
+      display: flex; justify-content: center; align-items: center; z-index: 50;
+      cursor: pointer; transition: transform 0.3s ease;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+    .play-btn:hover { transform: translate(-50%, -50%) scale(1.05); background: rgba(255,255,255,0.25); }
+    .play-triangle {
+      width: 0; height: 0;
+      border-top: 25px solid transparent;
+      border-bottom: 25px solid transparent;
+      border-left: 45px solid #fff;
+      margin-left: 15px;
+    }
+
+    /* Cards 3D Scene */
+    .cards-container {
+      position: absolute; 
+      top: 50%; left: 50%; 
+      transform: translate(-50%, -50%);
+      width: 1000px; height: 500px;
+      z-index: 10; transform-style: preserve-3d;
+    }
+    .card {
+      position: absolute; top: 0; left: 0;
+      width: 280px; height: 380px;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .card-inner {
+      width: 100%; height: 100%;
+      border-radius: 40px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+      border: 1px solid rgba(255,255,255,0.1);
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+    }
+    .card-inner img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="scroll-container">
+    <div class="pin-section">
+
+      <header class="top-bar">
+         <div class="logo">✺</div>
+         <div class="pill-nav">
+            <span class="active">CREATE</span>
+            <span>EXPLORE</span>
+         </div>
+         <div class="right-text">SURVEY DEFINING TOOLS</div>
+      </header>
+
+      <div class="background-text">
+        <h1>Revolutionizing<br>Creation</h1>
+      </div>
+
+      <div class="side-note">
+        Create<br>compelling<br>visuals <span class="arrow">⭧</span>
+      </div>
+
+      <div class="bottom-bar">
+         <div class="bb-left">
+            <strong>Commitment to Innovation</strong><br>
+            Modern flexible lighting,<br>angles, and backgrounds.
+         </div>
+         <div class="bb-right">
+            Join the new generation<br>
+            of AI powered product<br>
+            visualization.
+         </div>
+      </div>
+
+      <!-- The Cards -->
+      <div class="cards-container">
+         <!-- SVG Path for GSAP MotionPathPlugin -->
+         <svg id="path-svg" viewBox="0 0 1000 500" style="position:absolute; top:0; left:0; width:100%; height:100%; z-index:0; pointer-events:none; overflow:visible;">
+           <path id="inf-path" d="M 500 250 C 650 450, 950 450, 950 250 C 950 50, 650 50, 500 250 C 350 450, 50 450, 50 250 C 50 50, 350 50, 500 250 Z" fill="none" stroke="transparent"/>
+         </svg>
+
+         <div class="card"><div class="card-inner"><img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=600&auto=format&fit=crop" alt="Perfume"></div></div>
+         <div class="card"><div class="card-inner"><img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?q=80&w=600&auto=format&fit=crop" alt="Candle"></div></div>
+         <div class="card"><div class="card-inner"><img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=600&auto=format&fit=crop" alt="Abstract"></div></div>
+         <div class="card"><div class="card-inner"><img src="https://images.unsplash.com/photo-1550684376-efcbd6e3f031?q=80&w=600&auto=format&fit=crop" alt="Yellow Powder"></div></div>
+         <div class="card"><div class="card-inner"><img src="https://images.unsplash.com/photo-1608501078353-8d63a483ba0c?q=80&w=600&auto=format&fit=crop" alt="Silver Abstract"></div></div>
+         <div class="card"><div class="card-inner"><img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?q=80&w=600&auto=format&fit=crop" alt="Dark Rocks"></div></div>
+         <div class="card"><div class="card-inner"><img src="https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?q=80&w=600&auto=format&fit=crop" alt="Gold Glow"></div></div>
+         <div class="card"><div class="card-inner"><img src="https://images.unsplash.com/photo-1600861194942-f883de0dfe96?q=80&w=600&auto=format&fit=crop" alt="Minimalist"></div></div>
+      </div>
+
+      <!-- Play Button Over Cards -->
+      <div class="play-btn">
+        <div class="play-triangle"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/MotionPathPlugin.min.js"></script>
+
+  <script>
+    // Initialize Lenis for super mindblowing smooth scroll
+    const lenis = new Lenis({
+      duration: 1.5,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smooth: true,
+      direction: 'vertical',
+      gestureDirection: 'vertical',
+      smoothTouch: false,
+      touchMultiplier: 2,
+    });
+
+    lenis.on('scroll', ScrollTrigger.update);
+
+    gsap.ticker.add((time)=>{
+      lenis.raf(time * 1000);
+    });
+    gsap.ticker.lagSmoothing(0);
+
+    gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
+
+    const cards = gsap.utils.toArray('.card');
+    
+    // 1. Create infinite path timelines for each card
+    const cardLoops = cards.map((card) => {
+      const tl = gsap.timeline({ paused: true });
+      
+      // The MotionPath
+      tl.to(card, {
+        motionPath: {
+          path: "#inf-path",
+          align: "#inf-path",
+          alignOrigin: [0.5, 0.5]
+        },
+        duration: 1,
+        ease: "none"
+      }, 0);
+      
+      // Depth simulation: scale and Z translate
+      // Path definition: 
+      // 0.0 -> 0.25 (Bottom Right Loop)
+      // 0.25 -> 0.50 (Top Right Loop) -> hits center at 0.50
+      // 0.50 -> 0.75 (Bottom Left Loop)
+      // 0.75 -> 1.00 (Top Left Loop) -> hits center at 1.00
+      // Center is at 0, 0.5, 1.0
+      tl.fromTo(card, { scale: 1.0, z: 0 }, { scale: 0.5, z: -800, duration: 0.25, ease: "sine.inOut" }, 0);
+      tl.fromTo(card, { scale: 0.5, z: -800 }, { scale: 1.0, z: 0, duration: 0.25, ease: "sine.inOut" }, 0.25);
+      tl.fromTo(card, { scale: 1.0, z: 0 }, { scale: 0.5, z: -800, duration: 0.25, ease: "sine.inOut" }, 0.5);
+      tl.fromTo(card, { scale: 0.5, z: -800 }, { scale: 1.0, z: 0, duration: 0.25, ease: "sine.inOut" }, 0.75);
+      
+      return tl;
+    });
+
+    // 2. Set Initial Positions to form the beautiful stacked fan to the right
+    // Center is 0.50. Cards fall behind progressively towards 0.25 (Top Right Loop)
+    cards.forEach((card, i) => {
+      const startT = 0.50 - (i * 0.035); // tight spacing
+      cardLoops[i].time( (startT + 10) % 1 ); 
+    });
+
+    // 3. Main Scroll Timeline
+    const mainTL = gsap.timeline({
+      scrollTrigger: {
+        trigger: ".scroll-container",
+        start: "top top",
+        end: "+=10000", // Massive scroll area for ultimate smoothness
+        scrub: 1.5, // 1.5 seconds smoothing for buttery feel
+        pin: true
+      }
+    });
+
+    // Phase 1: Card 1 comes up from bottom
+    // We target the inner wrapper to separate Y transform from MotionPath
+    mainTL.fromTo(cards[0].querySelector('.card-inner'), 
+      { y: "150vh", rotateX: 20 }, 
+      { y: 0, rotateX: 0, duration: 1.5, ease: "power3.out" }, 
+      0
+    );
+
+    // Phase 2: Other cards fly in from the back
+    const otherCards = cards.slice(1).map(c => c.querySelector('.card-inner'));
+    mainTL.fromTo(otherCards, 
+      { z: -4000, opacity: 0, scale: 0.5 }, 
+      { z: 0, opacity: 1, scale: 1, duration: 2.5, stagger: 0.15, ease: "power3.out" }, 
+      1.0
+    );
+
+    // Phase 3: Move like a snake following the figure-8 track
+    cards.forEach((card, i) => {
+      const startT = 0.50 - (i * 0.035);
+      const endT = startT + 1.5; // Traverse 1.5 entire figure-8 loops!
+      
+      const proxy = { t: startT };
+      mainTL.to(proxy, {
+        t: endT,
+        duration: 8, // The snake phase is long
+        ease: "power2.inOut",
+        onUpdate: () => {
+           cardLoops[i].time( (proxy.t + 10) % 1 );
+        }
+      }, 3.5); // Starts exactly after the stack is formed
+    });
+
+    // UX: Fade out the play button as the snake starts moving
+    mainTL.to(".play-btn", { opacity: 0, scale: 0.5, duration: 1, ease: "power2.out" }, 3.5);
+
+  </script>
+</body>
+</html>
